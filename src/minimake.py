@@ -54,6 +54,8 @@ def resolve_build_order(config: dict, target: str) -> list[str]:
 
         # TODO: 依存先を再帰的に処理してください
         # ヒント: targets[t].get("deps", []) で依存先のリストを取得できます
+        deps = targets[t].get("deps", [])
+        [visit(d) for d in deps]
 
         visiting.remove(t)
         visited.add(t)
