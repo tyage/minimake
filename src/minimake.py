@@ -75,11 +75,18 @@ def main():
     # - build_file: ビルド定義ファイルのパス（デフォルト: "build.json"）
     targets = []
     build_file = 'build.json'
-    for target in sys.argv[1:]:
-        if target == '--file':
-            build_file = sys.argv[-1]
+    i = 0
+    while True:
+        if i >= len(sys.argv):
             break
-        targets.append(target)
+        arg = sys.argv[i]
+
+        if arg == '--file':
+            build_file = sys.argv[i + 1]
+            i = i + 2
+        else:
+            targets.append(arg)
+            i = i + 1
     
     build_conf = load_build_file(build_file)
     for target in targets:
